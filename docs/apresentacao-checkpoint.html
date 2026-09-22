@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>ServiceHub API — Checkpoint</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Segoe UI, sans-serif; background: #0f172a; color: #e2e8f0; }
+    .slide {
+      min-height: 100vh;
+      padding: 64px 80px;
+      border-bottom: 1px solid #334155;
+      page-break-after: always;
+    }
+    h1 { font-size: 42px; color: #38bdf8; margin-bottom: 12px; }
+    h2 { font-size: 28px; color: #7dd3fc; }
+    p, li { font-size: 20px; line-height: 1.5; }
+    .muted { color: #94a3b8; }
+    code { background: #1e293b; padding: 2px 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <h1>ServiceHub API</h1>
+    <p>Checkpoint — Projeto de Desenvolvimento de API Backend</p>
+    <p class="muted">Spring Boot 3 · Java 17 · PostgreSQL · SpringDoc OpenAPI</p>
+  </section>
+  <section class="slide">
+    <h2>Problema</h2>
+    <p>Profissionais precisam cadastrar e gerenciar serviços (preço, duração, disponibilidade) de forma padronizada, com uma API documentada para o frontend e para demonstração em sala.</p>
+  </section>
+  <section class="slide">
+    <h2>Arquitetura</h2>
+    <ul>
+      <li>Controller — HTTP e contrato OpenAPI</li>
+      <li>Service — regras de negócio e transações</li>
+      <li>Repository — persistência JPA</li>
+      <li>Entity <code>Servico</code> → tabela <code>servicos</code></li>
+    </ul>
+  </section>
+  <section class="slide">
+    <h2>CRUD de Serviços</h2>
+    <ul>
+      <li><code>POST /api/servicos</code> → 201</li>
+      <li><code>GET /api/servicos</code> e <code>GET /api/servicos/{id}</code> → 200 / 404</li>
+      <li><code>PUT</code> e <code>PATCH /api/servicos/{id}</code> → 200 / 400 / 404</li>
+      <li><code>DELETE /api/servicos/{id}</code> → 204 / 404</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <h2>Documentação</h2>
+    <p>Swagger UI em <code>http://localhost:8080/swagger-ui.html</code></p>
+    <p>Anotações <code>@Operation</code>, <code>@Schema</code>, exemplos de payload e tratamento de erro 400/404.</p>
+  </section>
+  <section class="slide">
+    <h2>Como executar</h2>
+    <ol>
+      <li><code>docker compose up -d</code></li>
+      <li><code>mvn spring-boot:run</code></li>
+      <li>Demonstrar o CRUD no Swagger</li>
+    </ol>
+  </section>
+  <section class="slide">
+    <h2>Próximos passos (entrega final)</h2>
+    <ul>
+      <li>Recurso Cliente e agendamentos</li>
+      <li>Autenticação e paginação</li>
+      <li>Testes de integração dos endpoints</li>
+    </ul>
+  </section>
+</body>
+</html>
