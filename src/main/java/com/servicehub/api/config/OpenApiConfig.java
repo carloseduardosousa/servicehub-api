@@ -18,18 +18,12 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("ServiceHub API")
                         .version("1.0.0")
-                        .description("""
-                                API backend do ServiceHub: plataforma para cadastro e gestão de serviços \
-                                oferecidos por profissionais (ex.: encanamento, aula particular, consultoria).
-
-                                Checkpoint: CRUD completo do recurso Serviço, com validação, códigos HTTP \
-                                adequados e documentação OpenAPI.
-                                """)
+                        .description("API do ServiceHub no contrato do Mapa: autenticação, serviços, ordens e avaliações.")
                         .contact(new Contact()
                                 .name("Equipe ServiceHub")
                                 .email("contato@servicehub.local")))
                 .servers(List.of(
-                        new Server().url("http://localhost:8080").description("Ambiente local")
+                        new Server().url("http://localhost:8090").description("Docker Compose")
                 ));
     }
 }

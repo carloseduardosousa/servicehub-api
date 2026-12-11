@@ -1,63 +1,36 @@
 # ServiceHub API
 
-API backend em **Spring Boot 3** + **Java 17** para o checkpoint do projeto ServiceHub: cadastro e gestão de serviços.
+API do Mapa de Construção: cadastro, login, publicação de serviço, contratação, andamento e avaliação.
 
-## Requisitos do checkpoint
+Spring Boot 3, Java 17, PostgreSQL, JWT e erros em `application/problem+json`.
 
-- Spring Web, Spring Data JPA, PostgreSQL, SpringDoc OpenAPI
-- CRUD completo do recurso **Serviço**
-- Swagger UI em `/swagger-ui.html`
-- Camadas Controller → Service → Repository
-- Status HTTP: `201`, `200`, `204`, `400`, `404`
+## Subir
 
-## Como rodar
-
-1. Suba o Postgres:
+Na pasta do projeto, com o Docker Desktop aberto:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
-2. Rode a aplicação (na pasta do projeto):
+A API responde em http://localhost:8090/api/v1/info .
 
-```bash
-mvn spring-boot:run
-```
+O CORS já libera `http://localhost:5173`, que é a origem da bancada.
 
-3. Abra a documentação:
+## Contrato usado pela bancada
 
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- OpenAPI JSON: http://localhost:8080/v3/api-docs
+| Método | Caminho | Quem |
+|--------|---------|------|
+| GET | `/api/v1/info` | público |
+| POST | `/api/v1/auth/register` | público |
+| POST | `/api/v1/auth/login` | público |
+| POST | `/api/v1/services` | prestador |
+| POST | `/api/v1/service-requests` | cliente |
+| PATCH | `/api/v1/service-requests/{id}/status` | prestador do serviço |
+| POST | `/api/v1/service-requests/{id}/reviews` | cliente da ordem concluída |
+| GET | `/api/v1/services/{id}/reviews` | público |
 
-## Endpoints
+Sem token, criar serviço responde 401. Cliente publicando serviço responde 403. Ordem concluída voltando para `PENDING` responde 409. Os três erros usam ProblemDetail.
 
-| Método | Caminho | Status de sucesso |
-|--------|---------|-------------------|
-| POST | `/api/servicos` | 201 |
-| GET | `/api/servicos` | 200 |
-| GET | `/api/servicos/{id}` | 200 |
-| PUT | `/api/servicos/{id}` | 200 |
-| PATCH | `/api/servicos/{id}` | 200 |
-| DELETE | `/api/servicos/{id}` | 204 |
+## Entrega
 
-Exemplo de payload:
-
-```json
-{
-  "nome": "Encanamento residencial",
-  "descricao": "Desentupimento de pias e ralos, visita técnica inclusa",
-  "preco": 150.00,
-  "duracaoMinutos": 60,
-  "ativo": true
-}
-```
-
-## Estrutura
-
-```
-src/main/java/com/servicehub/api/
-  api/                 # controllers e DTOs
-  config/              # OpenAPI
-  domain/servico/      # entidade, repository e service
-  exception/           # 400 / 404
-```
+O repositório precisa estar público (ou com o professor `eduwinner` como colaborador) e a versão final marcada com a tag `etapa-final`.

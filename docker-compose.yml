@@ -1,15 +1,34 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: servicehub-postgres
     environment:
       POSTGRES_DB: servicehub
       POSTGRES_USER: servicehub
       POSTGRES_PASSWORD: servicehub
-    ports:
-      - "5432:5432"
     volumes:
       - servicehub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servicehub -d servicehub"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    ports:
+      - "8090:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/servicehub
+      SPRING_DATASOURCE_USERNAME: servicehub
+      SPRING_DATASOURCE_PASSWORD: servicehub
+      JWT_SECRET: ${JWT_SECRET:-servicehub-dev-jwt-secret-32bytes-ok}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@servicehub.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrador ServiceHub}
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   servicehub_pgdata:
